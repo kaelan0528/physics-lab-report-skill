@@ -181,6 +181,26 @@
               "null"
             ]
           },
+          "applies_to": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Quantity receiving this parameter: distinguish an input reading from a final derived quantity."
+          },
+          "evaluation_basis": {
+            "enum": [
+              "course_convention",
+              "instrument_specification",
+              "calibration",
+              "other",
+              "unspecified"
+            ]
+          },
+          "basis_source_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "correlation_notes": {
             "type": "string"
           }
@@ -217,6 +237,37 @@
               "pending"
             ]
           }
+        }
+      }
+    },
+    "processing_requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional task-specific requirements; no course or experiment defaults. Preserve already confirmed choices across stages.",
+      "properties": {
+        "execution_mode": {
+          "enum": ["staged", "continuous", "current_stage_only"]
+        },
+        "group_processing": {
+          "enum": ["independent", "shared", "unspecified"]
+        },
+        "bad_value_presentation": {
+          "enum": ["formula_text", "table", "unspecified"]
+        },
+        "uncertainty_rounding": {
+          "type": "string",
+          "description": "Confirmed digits, rounding mode and mean alignment; do not assume a universal rule."
+        },
+        "relative_uncertainty_basis": {
+          "enum": ["unrounded_values", "reported_values", "unspecified"]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "notes": {
+          "type": "array",
+          "items": {"type": "string"}
         }
       }
     },
